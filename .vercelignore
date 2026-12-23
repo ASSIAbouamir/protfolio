@@ -1,7 +1,0 @@
-# Files of the former Flask site. The current site is index.html.
-__pycache__
-*.py
-*.log
-routes
-models
-database
