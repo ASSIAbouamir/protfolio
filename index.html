@@ -62,7 +62,7 @@ h1{font-size:clamp(56px,min(6.9vw,19vh),96px);line-height:.92;letter-spacing:-.0
 </style>
 <button id="lang" type="button" lang="en">English</button>
 <div id="hero"><header id="top">
- <nav><button class="lnk" id="mb" type="button" aria-expanded="false">Menu</button><a href="#these" data-en="Thesis">Thèse</a><a href="#recherche" data-en="Research">Recherche</a><a href="#projets" data-en="Projects">Projets</a><a href="#publications" data-en="Talks">Communications</a><a href="#experience" class="v-rec" hidden data-en="Experience">Expérience</a><a href="#parcours"><span class="v-all" data-en="Background">Parcours</span><span class="v-rec" hidden data-en="Education">Formation</span></a><a href="#contact">Contact</a><button class="lnk cvb" type="button" data-en="CV">CV</button></nav>
+ <nav><button class="lnk" id="mb" type="button" aria-expanded="false">Menu</button><a href="#these" data-en="Thesis">Thèse</a><a href="#recherche" data-en="Research">Recherche</a><a href="#projets" data-en="Projects">Projets</a><a href="#publications" data-en="Talks">Communications</a><a href="#experience" data-en="Experience">Expérience</a><a href="#parcours" data-en="Education">Formation</a><a href="#contact">Contact</a><button class="lnk cvb" type="button" data-en="CV">CV</button></nav>
  <div class="id"><h1>Assia Bouamir</h1>
   <p class="role"><b data-en="PhD student in artificial intelligence">Doctorante en intelligence artificielle</b><span data-en="Cadi Ayyad University, Marrakech">Université Cadi Ayyad, Marrakech</span></p></div>
  <div class="face" id="face" data-shape="face" role="img" aria-label="Portrait d’Assia Bouamir dessiné par des neurones ramifiés" data-ena="Portrait of Assia Bouamir drawn by branching neurons"></div>
@@ -277,11 +277,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--volt);margin:0;curso
  <p class="soon" data-en="Other work is in progress and will be listed here once published.">D’autres travaux sont en cours et seront ajoutés ici après leur publication.</p>
 </div></section>
 
-<section class="band" id="experience" hidden><div class="in">
+<section class="band" id="experience"><div class="in">
  <h2 data-en="Professional experience">Expérience professionnelle</h2>
  <ol class="path"></ol></div></section>
-<section class="band" id="parcours"><div class="in">
- <h2 class="v-all" data-en="From networks to neural networks">Des réseaux aux réseaux de neurones</h2><h2 class="v-rec" hidden data-en="Education">Formation</h2>
+<section class="band gr" id="parcours"><div class="in">
+ <h2 data-en="Education">Formation</h2>
  <div class="gz"><svg class="gw" viewBox="0 0 100 560" preserveAspectRatio="none" aria-hidden="true"><g class="tw3"><path d="M12.5 350c.8-18 .2-28 1-42"/><path d="M32 276c.8-20-.6-30 .6-46"/><path d="M52 190c.8-22-.8-34 .2-52"/><path d="M71.500 98c.7-24-1-36-.2-56"/><path d="M81 50c2.500-14 3-30 5-40"/><path d="M81 50c3 2 4.500-8 7.500-4"/></g><path d="M3 372C11 364 13 334 22 306" stroke-width="6"/><path d="M22 306C30 298 33 254 42 226" stroke-width="8"/><path d="M42 226C50 218 53 168 62 140" stroke-width="11"/><path d="M62 140C70 132 72 78 81 50" stroke-width="14"/><path class="sg3" d="M3 372C11 364 13 334 22 306C30 298 33 254 42 226C50 218 53 168 62 140C70 132 72 78 81 50"/></svg><ol class="path">
   <li class="e"><span class="when">2020</span><h3><span data-en="Baccalaureate">Baccalauréat</span> <span class="su" data-en="in physics and chemistry">en sciences physiques et chimie</span></h3><div><p class="org"></p><p data-en="Graduated with high honours.">Mention très bien.</p></div></li>
   <li class="e"><span class="when" data-en="2020 to 2023">2020 à 2023</span><h3><span data-en="Technical degree (DUT)">DUT</span> <span class="su" data-en="in computer engineering">en informatique</span></h3><div><p class="org" data-en="Higher School of Technology, Safi">EST de Safi</p><p data-en="Graduated with honours.">Mention bien.</p></div></li>
@@ -588,18 +588,18 @@ const tr=[...document.querySelectorAll('[data-en]')];for(const e of tr)e.dataset
 
 
 /* ---------- the page adapts to its visitor ---------- */
-{const ORD={'':['these','recherche','projets','publications','parcours','competences','contact'],recruiter:['projets','experience','competences','parcours','recherche','these','publications','contact'],researcher:['these','publications','recherche','projets','competences','parcours','contact'],student:['recherche','parcours','these','projets','competences','publications','contact']};
+{const ORD={recruiter:['projets','experience','competences','parcours','recherche','these','publications','contact'],researcher:['these','publications','recherche','projets','experience','competences','parcours','contact'],student:['recherche','parcours','experience','projets','these','competences','publications','contact']};
 const main=document.querySelector('main'),nav=document.querySelector('nav'),bs=[...document.querySelectorAll('.seg [data-w]')];
-/* recruiters get work and studies as two lists, latest first; everyone else sees one line of growth */
+/* work and studies are two lists, latest first, shown the same way to every visitor: a choice only changes the order of the sections, the shortcuts and the résumé */
 const items=[...document.querySelectorAll('#parcours li')];items.forEach((e,i)=>e.dataset.n=i-1);const isW=e=>e.classList.contains('w'),one=document.querySelector('#parcours .path'),two=document.querySelector('#experience .path');
-const PDF={recruiter:'AI_Engineer',researcher:'Research',student:'Student'};const setW=w=>{who=w;for(const a of document.querySelectorAll('.dl'))a.href='https://github.com/ASSIAbouamir/protfolio/raw/main/cv/CV_Assia_Bouamir_'+(PDF[w]||'AI_Engineer')+'.pdf';const R=w==='recruiter';if(R){const d=[...items].reverse();two.append(...d.filter(isW));one.append(...d.filter(e=>!isW(e)))}else one.append(...items);
-  $('experience').hidden=!R;$('parcours').classList.toggle('gr',R);for(const e of document.querySelectorAll('.v-rec'))e.hidden=!R;for(const e of document.querySelectorAll('.v-all'))e.hidden=R;for(const id of ORD[w])main.append($(id));const cv=nav.querySelector('.cvb');for(const id of ORD[w]){const a=nav.querySelector(`a[href="#${id}"]`);if(a)nav.insertBefore(a,cv)}
-  for(const b of bs){const o=b.parentNode,on=b.dataset.w===w;b.setAttribute('aria-pressed',on);o.classList.toggle('on',on);o.classList.remove('go1');o.querySelector('small').hidden=on;o.querySelector('.go').hidden=!on}document.querySelector('.seg').classList.toggle('set',!!w);try{w?localStorage.setItem('visitor',w):localStorage.removeItem('visitor')}catch{}};
+const PDF={recruiter:'AI_Engineer',researcher:'Research',student:'Student'};{const d=[...items].reverse();two.append(...d.filter(isW));one.append(...d.filter(e=>!isW(e)))}
+const setW=(w,chosen)=>{who=w;for(const a of document.querySelectorAll('.dl'))a.href='https://github.com/ASSIAbouamir/protfolio/raw/main/cv/CV_Assia_Bouamir_'+(PDF[w]||'AI_Engineer')+'.pdf';for(const id of ORD[w])main.append($(id));const cv=nav.querySelector('.cvb');for(const id of ORD[w]){const a=nav.querySelector(`a[href="#${id}"]`);if(a)nav.insertBefore(a,cv)}
+  for(const b of bs){const o=b.parentNode,on=b.dataset.w===w;b.setAttribute('aria-pressed',on);o.classList.toggle('on',on);o.classList.remove('go1');o.querySelector('small').hidden=on;o.querySelector('.go').hidden=!on}if(!chosen)return;document.querySelector('.seg').classList.add('set');try{localStorage.setItem('visitor',w)}catch{}};
 /* a choice answers on screen: the menu slides into its new order, the shortcuts change, the portrait fires */
 const quiet=matchMedia('(prefers-reduced-motion:reduce)').matches;
-for(const b of bs)b.onclick=()=>{const ns=[...nav.children],x=ns.map(e=>e.getBoundingClientRect());setW(b.dataset.w);if(quiet)return;
+for(const b of bs)b.onclick=()=>{const ns=[...nav.children],x=ns.map(e=>e.getBoundingClientRect());setW(b.dataset.w,true);if(quiet)return;
   ns.forEach((e,i)=>{const n=e.getBoundingClientRect();if(x[i].width&&n.width&&Math.abs(x[i].left-n.left)>1)e.animate([{transform:`translateX(${x[i].left-n.left}px)`},{transform:'none'}],{duration:620,easing:'cubic-bezier(.3,.7,.2,1)'})});
-  b.parentNode.classList.toggle('go1',!!who);dispatchEvent(new Event('fire'))};let v;try{v=localStorage.getItem('visitor')}catch{}setW(PDF[v]?v:'recruiter')} // recruiter unless the visitor chose otherwise last time
+  b.parentNode.classList.add('go1');dispatchEvent(new Event('fire'))};let v;try{v=localStorage.getItem('visitor')}catch{}/* recruiter until the visitor says otherwise */setW(PDF[v]?v:'recruiter',!!PDF[v])}
 /* ---------- phone menu ---------- */
 {const n=document.querySelector('nav'),b=$('mb'),t=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>t(!n.classList.contains('open'));n.addEventListener('click',e=>{if(e.target.closest('a'))t(false)});n.addEventListener('keydown',e=>{if(e.key==='Escape'){t(false);b.focus()}})}
 /* ---------- CV viewer ---------- */
