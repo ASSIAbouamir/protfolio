@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Assia Bouamir</title>
-<meta name="claude:search" content="Portfolio of Assia Bouamir, PhD student in artificial intelligence at Université Cadi Ayyad, Marrakech. Her portrait is built on screen by branching neurons that, on scroll, fly apart and re-form as a symbol for each theme. Small interactive demos, six projects with results and code, talks, career path and skills. Visitors say whether they are a recruiter, a researcher or a student and the sections reorder. A question box answers by quoting the page and pointing to the source. White, petrol blue-green and pale grey-green, drawings in copper; French and English. Academic homepage, interactive CV.">
+<meta name="claude:search" content="Portfolio of Assia Bouamir, PhD student in artificial intelligence at Université Cadi Ayyad, Marrakech. Her portrait is built on screen by branching neurons that, on scroll, fly apart and re-form as a symbol for each theme. Small interactive demos, six projects with results and code, talks, career path and skills. It opens in the recruiter view; visitors can switch to researcher or student and the sections reorder. A question box answers by quoting the page and pointing to the source. White, petrol blue-green and pale grey-green, drawings in copper; French and English. Academic homepage, interactive CV.">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Reem+Kufi:wght@500;600&display=swap">
@@ -597,9 +597,9 @@ const PDF={recruiter:'AI_Engineer',researcher:'Research',student:'Student'};cons
   for(const b of bs){const o=b.parentNode,on=b.dataset.w===w;b.setAttribute('aria-pressed',on);o.classList.toggle('on',on);o.classList.remove('go1');o.querySelector('small').hidden=on;o.querySelector('.go').hidden=!on}document.querySelector('.seg').classList.toggle('set',!!w);try{w?localStorage.setItem('visitor',w):localStorage.removeItem('visitor')}catch{}};
 /* a choice answers on screen: the menu slides into its new order, the shortcuts change, the portrait fires */
 const quiet=matchMedia('(prefers-reduced-motion:reduce)').matches;
-for(const b of bs)b.onclick=()=>{const ns=[...nav.children],x=ns.map(e=>e.getBoundingClientRect());setW(who===b.dataset.w?'':b.dataset.w);if(quiet)return;
+for(const b of bs)b.onclick=()=>{const ns=[...nav.children],x=ns.map(e=>e.getBoundingClientRect());setW(b.dataset.w);if(quiet)return;
   ns.forEach((e,i)=>{const n=e.getBoundingClientRect();if(x[i].width&&n.width&&Math.abs(x[i].left-n.left)>1)e.animate([{transform:`translateX(${x[i].left-n.left}px)`},{transform:'none'}],{duration:620,easing:'cubic-bezier(.3,.7,.2,1)'})});
-  b.parentNode.classList.toggle('go1',!!who);dispatchEvent(new Event('fire'))};let v;try{v=localStorage.getItem('visitor')}catch{}if(PDF[v])setW(v)}
+  b.parentNode.classList.toggle('go1',!!who);dispatchEvent(new Event('fire'))};let v;try{v=localStorage.getItem('visitor')}catch{}setW(PDF[v]?v:'recruiter')} // recruiter unless the visitor chose otherwise last time
 /* ---------- phone menu ---------- */
 {const n=document.querySelector('nav'),b=$('mb'),t=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>t(!n.classList.contains('open'));n.addEventListener('click',e=>{if(e.target.closest('a'))t(false)});n.addEventListener('keydown',e=>{if(e.key==='Escape'){t(false);b.focus()}})}
 /* ---------- CV viewer ---------- */
