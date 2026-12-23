@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Assia Bouamir</title>
-<meta name="claude:search" content="Portfolio of Assia Bouamir, PhD student in artificial intelligence at Université Cadi Ayyad, Marrakech. Her portrait is drawn by branching neurons that, on scroll, fly apart and re-form as a symbol for each theme. Small interactive demos, six projects with results and code, talks, career path and skills. Visitors say whether they are a recruiter, a researcher or a student and the sections reorder. A question box answers by quoting the page and pointing to the source. White, petrol blue-green and pale grey-green, drawings in copper; French and English. Academic homepage, interactive CV.">
+<meta name="claude:search" content="Portfolio of Assia Bouamir, PhD student in artificial intelligence at Université Cadi Ayyad, Marrakech. Her portrait is built on screen by branching neurons that, on scroll, fly apart and re-form as a symbol for each theme. Small interactive demos, six projects with results and code, talks, career path and skills. It opens in the recruiter view; visitors can switch to researcher or student and the sections reorder. A question box answers by quoting the page and pointing to the source. White, petrol blue-green and pale grey-green, drawings in copper; French and English. Academic homepage, interactive CV.">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Reem+Kufi:wght@500;600&display=swap">
@@ -59,14 +59,23 @@ h1{font-size:clamp(56px,min(6.9vw,19vh),96px);line-height:.92;letter-spacing:-.0
 @media(max-width:400px){.opt .go{white-space:normal}}
 @media(max-width:860px){nav{gap:0 22px;padding-block:8px}#mb{display:block;font-weight:700}#mb::before{content:"";display:inline-block;width:18px;height:12px;margin-right:9px;border-block:2px solid;background:linear-gradient(currentColor,currentColor) 0 50%/100% 2px no-repeat}nav a{order:3;width:calc(33.3% - 15px);display:none;border-top:1px solid #b9d0d2;min-height:48px}nav.open a:not([hidden]){display:flex}#lang{top:8px;padding:0 12px;font-size:0}#lang::after{content:attr(data-s);font-size:16px;font-weight:700}nav{padding-right:0}nav .cvb{order:1;margin-right:calc(100% - 200px)}}
 @media(max-width:620px){nav a{width:calc(50% - 11px)}header{--pw:42vw;column-gap:16px}.role{font-size:16px;line-height:1.4;margin-top:12px}.pick{padding-left:calc(var(--pw)*.22 + 56px)}.opt button[data-w]{font-size:24px}.opt.on button[data-w]{font-size:28px}}
+/* the choice reads as a choice: a question, three real buttons, and a line that says what the click changed */
+.ask1 h2{font-size:26px;line-height:1.1}.ask1 p{font-size:16px;line-height:1.35;margin-top:3px}
+.opt button[data-w]{border:2px solid var(--blue);border-radius:22px;background:#fff;color:var(--blue);padding:0 20px;min-height:42px;font:600 23px/38px "Reem Kufi",sans-serif;box-shadow:0 3px 0 var(--blue);transition:transform .12s,box-shadow .12s,background .15s,color .15s}
+.opt:has(button:hover) button[data-w]{color:var(--blue);background:#fff;transform:none}.opt button[data-w]:hover{background:var(--blue)!important;color:#fff!important}.opt button[data-w]:active{transform:translateY(3px)!important;box-shadow:none}
+.opt.on button[data-w],.opt.on:has(button:hover) button[data-w]{font-size:23px;background:var(--cop);border-color:var(--cop);color:#fff;box-shadow:none}.opt.on button[data-w]:hover{background:var(--cop)!important}
+.opt.on button[data-w]::after{content:"";display:inline-block;width:7px;height:13px;margin:0 2px 3px 12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(42deg)}
+.opt i{top:22px}.opt svg{top:-37px}.opt small,.opt .go{margin-top:7px}
+@media(max-width:960px){.pick .ask1{margin:0 0 6px}.opt i{top:22px}.opt::before{height:49px}.opt:first-child::before{height:103px}.opt.on:not(:first-child)::before{height:33px}}
+@media(max-width:620px){.ask1 h2{font-size:24px}.opt button[data-w],.opt.on button[data-w]{font-size:22px}}
 </style>
 <button id="lang" type="button" lang="en">English</button>
 <div id="hero"><header id="top">
- <nav><button class="lnk" id="mb" type="button" aria-expanded="false">Menu</button><a href="#these" data-en="Thesis">Thèse</a><a href="#recherche" data-en="Research">Recherche</a><a href="#projets" data-en="Projects">Projets</a><a href="#publications" data-en="Talks">Communications</a><a href="#experience" class="v-rec" hidden data-en="Experience">Expérience</a><a href="#parcours"><span class="v-all" data-en="Background">Parcours</span><span class="v-rec" hidden data-en="Education">Formation</span></a><a href="#contact">Contact</a><button class="lnk cvb" type="button" data-en="CV">CV</button></nav>
+ <nav><button class="lnk" id="mb" type="button" aria-expanded="false">Menu</button><a href="#these" data-en="Thesis">Thèse</a><a href="#recherche" data-en="Research">Recherche</a><a href="#projets" data-en="Projects">Projets</a><a href="#publications" data-en="Talks">Communications</a><a href="#experience" data-en="Experience">Expérience</a><a href="#parcours" data-en="Education">Formation</a><a href="#contact">Contact</a><button class="lnk cvb" type="button" data-en="CV">CV</button></nav>
  <div class="id"><h1>Assia Bouamir</h1>
   <p class="role"><b data-en="PhD student in artificial intelligence">Doctorante en intelligence artificielle</b><span data-en="Cadi Ayyad University, Marrakech">Université Cadi Ayyad, Marrakech</span></p></div>
  <div class="face" id="face" data-shape="face" role="img" aria-label="Portrait d’Assia Bouamir dessiné par des neurones ramifiés" data-ena="Portrait of Assia Bouamir drawn by branching neurons"></div>
- <div class="pick"><p id="wq" data-en="You are">Vous êtes</p>
+ <div class="pick"><div class="ask1"><h2 id="wq" data-en="Who are you?">Qui êtes-vous ?</h2><p id="wh" aria-live="polite"></p></div>
   <div class="seg" role="group" aria-labelledby="wq">
    <div class="opt"><svg viewBox="0 0 160 140" preserveAspectRatio="none" aria-hidden="true"><path class="tr2" d="M0 118C46 96 82 66 160 70"/><path class="tw2" d="M78 80C82 62 74 48 66 38M112 71C122 82 132 84 140 96"/><path class="fi2" pathLength="100" d="M0 118C46 96 82 66 160 70"/></svg><i aria-hidden="true"></i><button type="button" data-w="recruiter" aria-pressed="false" data-en="Recruiter">Recruteur</button><small data-en="Results, internships, CV">Résultats, stages, CV</small><span class="go" hidden><a href="#p-rag" data-en="93.9% correct citations">93,9 % de citations exactes</a><br><a href="#experience" data-en="4 internships">4 stages</a>, <button class="lnk cvb" type="button" data-en="my CV">mon CV</button></span></div>
    <div class="opt"><svg viewBox="0 0 160 140" preserveAspectRatio="none" aria-hidden="true"><path class="tr2" d="M0 74C48 82 90 62 160 70"/><path class="tw2" d="M64 75C70 90 82 92 86 106M100 69C104 56 116 52 118 40"/><path class="fi2" pathLength="100" d="M0 74C48 82 90 62 160 70"/></svg><i aria-hidden="true"></i><button type="button" data-w="researcher" aria-pressed="false" data-en="Researcher">Chercheur</button><small data-en="Thesis, talks">Thèse, communications</small><span class="go" hidden><a href="#these" data-en="My thesis">Ma thèse</a>, <a href="#publications" data-en="my talks">mes communications</a><br><button class="lnk cvb" type="button" data-en="my CV">mon CV</button></span></div>
@@ -277,11 +286,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--volt);margin:0;curso
  <p class="soon" data-en="Other work is in progress and will be listed here once published.">D’autres travaux sont en cours et seront ajoutés ici après leur publication.</p>
 </div></section>
 
-<section class="band" id="experience" hidden><div class="in">
+<section class="band" id="experience"><div class="in">
  <h2 data-en="Professional experience">Expérience professionnelle</h2>
  <ol class="path"></ol></div></section>
-<section class="band" id="parcours"><div class="in">
- <h2 class="v-all" data-en="From networks to neural networks">Des réseaux aux réseaux de neurones</h2><h2 class="v-rec" hidden data-en="Education">Formation</h2>
+<section class="band gr" id="parcours"><div class="in">
+ <h2 data-en="Education">Formation</h2>
  <div class="gz"><svg class="gw" viewBox="0 0 100 560" preserveAspectRatio="none" aria-hidden="true"><g class="tw3"><path d="M12.5 350c.8-18 .2-28 1-42"/><path d="M32 276c.8-20-.6-30 .6-46"/><path d="M52 190c.8-22-.8-34 .2-52"/><path d="M71.500 98c.7-24-1-36-.2-56"/><path d="M81 50c2.500-14 3-30 5-40"/><path d="M81 50c3 2 4.500-8 7.500-4"/></g><path d="M3 372C11 364 13 334 22 306" stroke-width="6"/><path d="M22 306C30 298 33 254 42 226" stroke-width="8"/><path d="M42 226C50 218 53 168 62 140" stroke-width="11"/><path d="M62 140C70 132 72 78 81 50" stroke-width="14"/><path class="sg3" d="M3 372C11 364 13 334 22 306C30 298 33 254 42 226C50 218 53 168 62 140C70 132 72 78 81 50"/></svg><ol class="path">
   <li class="e"><span class="when">2020</span><h3><span data-en="Baccalaureate">Baccalauréat</span> <span class="su" data-en="in physics and chemistry">en sciences physiques et chimie</span></h3><div><p class="org"></p><p data-en="Graduated with high honours.">Mention très bien.</p></div></li>
   <li class="e"><span class="when" data-en="2020 to 2023">2020 à 2023</span><h3><span data-en="Technical degree (DUT)">DUT</span> <span class="su" data-en="in computer engineering">en informatique</span></h3><div><p class="org" data-en="Higher School of Technology, Safi">EST de Safi</p><p data-en="Graduated with honours.">Mention bien.</p></div></li>
@@ -412,9 +421,13 @@ const NET={"g": "LBUcG///RwDUAAglUBn//0wABQHIGcAD//9/AJICUA/MEP//gQCRAhgucBf//38
 const raw=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),G=new Int16Array(raw(NET.g).buffer),Q=raw(NET.c),O=G.length/5;
 const X=[],Y=[],Pa=[],kids=[],Dp=[];
 for(let n=0;n<O;n++){const i=n*5,p=G[i+2];X.push(G[i]/20);Y.push(G[i+1]/20);Pa.push(p);kids.push([]);if(p<0)Dp.push(0);else{Dp.push(Dp[p]+Math.hypot(X[n]-X[p],Y[n]-Y[p]));kids[p].push(n)}}
+/* the portrait is built by its neurons: every branch has a birth and an end, long trunks first, then finer and finer twigs */
+const sz=Array(O).fill(1),rt=[],far=[],te=[];for(let n=O;n--;)if(Pa[n]>=0)sz[Pa[n]]+=sz[n];
+for(let n=0;n<O;n++){rt[n]=Pa[n]<0?n:rt[Pa[n]];far[rt[n]]=Math.max(far[rt[n]]||1,Dp[n])}
+for(let n=0;n<O;n++){const r=rt[n],late=(Q[r*6]<Q[r*6+2]?0:.1)+(r*37%10)/100;te[n]=Pa[n]<0?late:Math.max(te[Pa[n]]+.002,Math.min(1,late+.4*Dp[n]/far[r]+.5*Math.pow(1-Math.log2(sz[n])/Math.log2(sz[r]+1),1.5)))}
 /* segments: x,y,z of the middle, half vector, widths, two colours */
-const seg=[],own=Array.from({length:O},()=>[]);
-const add=(x0,y0,x1,y1,u,w,cu,cl,n)=>{const z0=0,z1=0;if(n>=0)own[n].push(seg.length);seg.push([(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,(x1-x0)/2,(y1-y0)/2,(z1-z0)/2,u,w,...cu,...cl])};
+const seg=[],born=[],own=Array.from({length:O},()=>[]);
+const add=(x0,y0,x1,y1,u,w,cu,cl,n,b=[.8,.85,0])=>{born.push(...b);const z0=0,z1=0;if(n>=0)own[n].push(seg.length);seg.push([(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,(x1-x0)/2,(y1-y0)/2,(z1-z0)/2,u,w,...cu,...cl])};
 const col=i=>[Q[i]/255,Q[i+1]/255,Q[i+2]/255];
 for(let x=301;x<=441;x+=4)add(x,.5+(x-371)**2/338,x,16,10,0,[.063,.078,.11],[0,0,0],-1);
 let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
@@ -422,8 +435,11 @@ for(const n of [...X.keys()].filter(i=>Pa[i]>=0).sort((a,b)=>Dp[a]-Dp[b])){const
   const low=Math.max(0,Math.min(1,(Y[n]-690)/80));if(rnd()<low*.35)continue; // the bust thins into bare branches instead of being cut
   const u=G[i+4]?(G[i+4]/50+1.15)*(1-low):0,w=G[i+3]/50,c=col(n*6),d=col(n*6+3),leaf=!kids[n].length;
   const sx=g<0?X[p]:(X[g]+X[p])/2,sy=g<0?Y[p]:(Y[g]+Y[p])/2,ex=leaf?X[n]:(X[p]+X[n])/2,ey=leaf?Y[n]:(Y[p]+Y[n])/2,qx=(sx+ex)/4+X[p]/2,qy=(sy+ey)/4+Y[p]/2;
-  if(u&&Math.hypot(ex-sx,ey-sy)<7)add(sx,sy,ex,ey,u,w,c,d,n);else{add(sx,sy,qx,qy,u,w,c,d,n);add(qx,qy,ex,ey,u,w,c,d,n)}}
-for(const [x,y,r] of [[330,48,7],[470,70,7],[196,215,6],[590,300,6],[186,560,6],[612,600,8],[300,735,8],[500,745,8]]){add(x,y,x+.1,y,0,r*2,[0,0,0],[.66,.78,.95],-1);add(x,y,x+.1,y,0,r*.85,[0,0,0],[.07,.11,.18],-1)}
+  const t1=te[n],t0=Math.max(te[p],t1-.06),tm=(t0+t1)/2;
+  if(u&&Math.hypot(ex-sx,ey-sy)<7)add(sx,sy,ex,ey,u,w,c,d,n,[t0,t1,0]);else{add(sx,sy,qx,qy,u,w,c,d,n,[t0,tm,0]);add(qx,qy,ex,ey,u,w,c,d,n,[tm,t1,0])}}
+for(const [x,y,r] of [[330,48,7],[470,70,7],[196,215,6],[590,300,6],[186,560,6],[612,600,8],[300,735,8],[500,745,8]]){add(x,y,x+.1,y,0,r*2,[0,0,0],[.66,.78,.95],-1,[.9,.9,2]);add(x,y,x+.1,y,0,r*.85,[0,0,0],[.07,.11,.18],-1,[.9,.9,2])}
+/* the cell bodies the branches grow from: they show while the portrait is being built, then melt into it */
+for(let n=0;n<O;n++)if(Pa[n]<0)add(X[n],Y[n],X[n]+.1,Y[n],0,19,[0,0,0],[.106,.306,.322],-1,[te[n]*.4,te[n],1]);
 const N=seg.length,S=new Float32Array(N*12),D=new Float32Array(N*8),home=new Float32Array(N*3),R=new Float32Array(N);
 seg.forEach((s,i)=>{home.set(s.slice(0,3),i*3);R[i]=rnd();S.set([s[3],s[4],s[5],s[6],s[7],s[8],s[9],s[10],s[11],s[12],s[13],R[i]],i*12)});
 
@@ -472,33 +488,36 @@ function shape(k){if(k==='face')return home;if(made[k])return made[k];
 const cv=$('cloud'),gl=cv.getContext('webgl2',{alpha:true,antialias:false,premultipliedAlpha:true}),figs=[...document.querySelectorAll('[data-shape]')];
 if(!gl){ // no WebGL: the portrait alone, drawn once
   const b=$('face'),c2=b.appendChild(document.createElement('canvas')),c=c2.getContext('2d');c2.width=1050;c2.height=1200;c2.style.cssText='width:100%;height:100%';c.setTransform(1.5,0,0,1.5,-93,22);c.lineCap='round';
-  for(const a of [0,1])for(const s of seg){const w=s[6+a];if(!w)continue;c.lineWidth=w;c.strokeStyle=`rgb(${s.slice(8+a*3,11+a*3).map(v=>v*255|0)})`;c.beginPath();c.moveTo(s[0]-s[3],s[1]-s[4]);c.lineTo(s[0]+s[3],s[1]+s[4]);c.stroke()}
+  for(const a of [0,1])for(const [j,s] of seg.entries()){if(born[j*3+2]===1)continue;const w=s[6+a];if(!w)continue;c.lineWidth=w;c.strokeStyle=`rgb(${s.slice(8+a*3,11+a*3).map(v=>v*255|0)})`;c.beginPath();c.moveTo(s[0]-s[3],s[1]-s[4]);c.lineTo(s[0]+s[3],s[1]+s[4]);c.stroke()}
   for(const f of figs)if(f!==b)f.style.display='none';
 }else{
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},P=gl.createProgram();
 gl.attachShader(P,sh(gl.VERTEX_SHADER,`#version 300 es
-layout(location=0) in vec2 q;layout(location=1) in vec3 v;layout(location=2) in vec2 wd;layout(location=3) in vec3 cu;layout(location=4) in vec3 cl;layout(location=5) in float r;layout(location=6) in vec3 p;layout(location=7) in float m;layout(location=8) in float g;layout(location=9) in vec3 hs;
-uniform vec2 C,V;uniform float K,T,layer,tm,am;uniform mat3 M;uniform vec3 a,b,s;out vec2 f;flat out vec2 n;out vec3 c;
+layout(location=0) in vec2 q;layout(location=1) in vec3 v;layout(location=2) in vec2 wd;layout(location=3) in vec3 cu;layout(location=4) in vec3 cl;layout(location=5) in float r;layout(location=6) in vec3 p;layout(location=7) in float m;layout(location=8) in float g;layout(location=9) in vec3 hs;layout(location=10) in vec3 bt;
+uniform float gt;uniform vec3 gc,gs;uniform vec2 C,V;uniform float K,T,layer,tm,am;uniform mat3 M;uniform vec3 a,b,s;out vec2 f;flat out vec2 n;out vec3 c;
 /* the outer neurites drift and the shoulders breathe; the face itself is left untouched */
 vec3 sw(vec3 u){vec2 e=u.xy-vec2(395.,410.);float w=smoothstep(.93,1.3,length(e/vec2(268.,440.)))*am*(1.-m),b=smoothstep(560.,800.,u.y)*am*(1.-m);
  return u+vec3(w*vec2(9.*sin(tm*1.15+u.y*.021)+4.*sin(tm*1.9+u.x*.03),8.*cos(tm*.95+u.x*.019))+b*vec2(e.x*.012,-2.5)*sin(tm*1.25),0.);}
 vec2 pr(vec3 u){u=M*u;return C+u.xy*K/(1.-u.z/1500.);}
 void main(){vec3 h=mix(v,vec3(hs.xy,0.),m),o=p-vec3(400.,400.,0.);
- float w=layer<.5?wd.x*(1.-m):mix(wd.y,hs.z,m)+g*2.4;w*=K*.5;if(layer>.5&&w>0.)w=max(w,.42);
- vec2 A=pr(sw(p-h)-vec3(400.,400.,0.)),B=pr(sw(p+h)-vec3(400.,400.,0.)),d=B-A;float l=length(d);d=l>1e-3?d/l:vec2(1.,0.);vec2 e=vec2(q.x*(l*.5+w+1.),q.y*(w+1.));if(w<=.01)e=vec2(0.);
+ bool body=bt.z>.5;float age=gt-bt.y,f1=m>.5||body?1.:clamp((gt-bt.x)/max(bt.y-bt.x,1e-4),0.,1.),set=smoothstep(.03,.2,age),tip=body?0.:(1.-smoothstep(0.,.07,age))*(1.-m);
+ float full=wd.x*smoothstep(.02,.18,age),fine=body?wd.y*smoothstep(bt.x,bt.x+.07,gt)*(bt.z>1.5?1.:1.-smoothstep(.6,.84,gt)):wd.y+.9*(1.-set)+1.6*tip;
+ float w=layer<.5?full*(1.-m):mix(fine,hs.z,m)+g*2.4;if(f1<=0.)w=0.;w*=K*.5;if(layer>.5&&w>0.)w=max(w,.42);
+ vec2 A=pr(sw(p-h)-vec3(400.,400.,0.)),B=mix(A,pr(sw(p+h)-vec3(400.,400.,0.)),f1),d=B-A;float l=length(d);d=l>1e-3?d/l:vec2(1.,0.);vec2 e=vec2(q.x*(l*.5+w+1.),q.y*(w+1.));if(w<=.01)e=vec2(0.);
  vec2 z=(A+B)*.5+d*e.x+vec2(-d.y,d.x)*e.y;gl_Position=vec4(z.x/V.x*2.-1.,1.-z.y/V.y*2.,0.,1.);f=e*T;n=vec2(l*.5,w)*T;
- float dz=smoothstep(-10.,8.,p.z);c=layer<.5?cu:mix(mix(cl,mix(b,a,dz),m),s,g);}`));
+ float dz=smoothstep(-10.,8.,p.z);vec3 ln=body?(bt.z>1.5?cl:gc):mix(mix(gc,cl,set),gs,tip);c=layer<.5?cu:mix(mix(ln,mix(b,a,dz),m),s,g);}`));
 gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`#version 300 es
 precision highp float;in vec2 f;flat in vec2 n;in vec3 c;uniform float al;out vec4 o;
 void main(){float d=length(vec2(max(abs(f.x)-n.x,0.),f.y))-n.y,k=clamp(.5-d,0.,1.)*al;o=vec4(c*k,k);}`));
 gl.linkProgram(P);gl.useProgram(P);
-const un=Object.fromEntries('C V K T layer tm am M a b s al'.split(' ').map(k=>[k,gl.getUniformLocation(P,k)]));
+const un=Object.fromEntries('C V K T layer tm am M a b s al gt gc gs'.split(' ').map(k=>[k,gl.getUniformLocation(P,k)]));
 const buf=(d,u)=>{const o=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,o);gl.bufferData(gl.ARRAY_BUFFER,d,u);return o},at=(l,n,st,of,dv)=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,st*4,of*4);gl.vertexAttribDivisor(l,dv)};
-buf(new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);at(0,2,2,0,0);buf(S,gl.STATIC_DRAW);at(1,3,12,0,1);at(2,2,12,3,1);at(3,3,12,5,1);at(4,3,12,8,1);at(5,1,12,11,1);
+buf(new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);at(0,2,2,0,0);buf(S,gl.STATIC_DRAW);at(1,3,12,0,1);at(2,2,12,3,1);at(3,3,12,5,1);at(4,3,12,8,1);at(5,1,12,11,1);buf(new Float32Array(born),gl.STATIC_DRAW);at(10,3,3,0,1);
 const dyn=buf(D,gl.DYNAMIC_DRAW);at(6,3,8,0,1);at(7,1,8,3,1);at(8,1,8,4,1);at(9,3,8,5,1);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
 
-/* start as a loose swarm that gathers into the face */
-for(let i=0;i<N;i++){const a=R[i]*6.28*7,r=still?0:120+260*((R[i]*13)%1);D[i*8]=home[i*3]+Math.cos(a)*r;D[i*8+1]=home[i*3+1]+Math.sin(a)*r;D[i*8+2]=home[i*3+2]}
+/* every branch waits in its place; time makes them grow, about six seconds for the whole portrait */
+for(let i=0;i<N;i++)for(let a=0;a<3;a++)D[i*8+a]=home[i*3+a];gl.bindBuffer(gl.ARRAY_BUFFER,dyn);gl.bufferSubData(gl.ARRAY_BUFFER,0,D);
+const GROWN=1.42;let gt=still?GROWN:0;
 let cur='face',over=null,slot=null,moving=true,cx=0,cy=0,k=1,ox=0,oy=0,ok=1,alpha=1,yaw=0,pit=0,mx=0,my=0,hasM=false,glow=0,fit=1,last=performance.now(),tone=1;
 const place=f=>{const r=f.getBoundingClientRect(),z=f.id==='face'?r.width/700:Math.min(r.width,r.height)/(f.dataset.shape==='face'?800:790);return f.id==='face'?[r.left+338*z,r.top+415*z,z]:[r.left+r.width/2,r.top+r.height/2,z]};
 function pick(){let b=null,bd=1e9;const h=innerHeight;for(const f of figs){const r=f.getBoundingClientRect(),vis=Math.min(h,r.bottom)-Math.max(0,r.top);if(vis<Math.min(r.height,h)*.3)continue;const d=Math.abs((r.top+r.bottom)/2-h/2);if(d<bd){bd=d;b=f}}return b}
@@ -510,11 +529,11 @@ const near=(x,y,r)=>{let b=-1,m=r*r;for(let i=0;i<O;i++){const d=(X[i]-x)**2+(Y[
 const local=e=>[(e.clientX-cx)/k+400,(e.clientY-cy)/k+400];
 let lm=0;
 addEventListener('pointermove',e=>{if(still||e.pointerType==='touch')return;hasM=true;mx=e.clientX;my=e.clientY;const t=performance.now();if(t-lm<80)return;lm=t;const [x,y]=local(e);if(x<60||x>740||y<0||y>800)return;
-  if(cur==='face'){const n=near(x,y,34);if(n>=0)wave([n],90,.24)}else push(x,y,60,26)},{passive:true});
+  if(cur==='face'){if(gt<GROWN)return;const n=near(x,y,34);if(n>=0)wave([n],90,.24)}else push(x,y,60,26)},{passive:true});
 document.addEventListener('pointerleave',()=>hasM=false);
 function push(x,y,r,f){for(let i=0;i<N;i++){const j=i*8,dx=D[j]-x,dy=D[j+1]-y,d=Math.hypot(dx,dy);if(d<r&&d>.1){const p=f*(1-d/r)/d*(.5+R[i]);D[j]+=dx*p;D[j+1]+=dy*p;D[j+2]+=p*30*(R[i]-.3)}}moving=true}
-addEventListener('click',e=>{if(still||e.target.closest('a,button,input,.slide,.ask,dialog,.pick'))return;const [x,y]=local(e);if(x>60&&x<740&&y>0&&y<800&&slot){push(x,y,300,190);if(cur==='face'){const n=near(x,y,90);if(n>=0)wave([n],700,.5)}}});
-addEventListener('fire',()=>{if(!still)wave([2,4,5,6,7,8,9],1e9,.55)});
+addEventListener('click',e=>{if(still||e.target.closest('a,button,input,.slide,.ask,dialog,.pick'))return;const [x,y]=local(e);if(x>60&&x<740&&y>0&&y<800&&slot){if(cur!=='face')push(x,y,300,190);else if(near(x,y,40)>=0&&gt>=GROWN&&!moving){waves.length=0;gt=0}}}); // a click on the portrait builds it again
+addEventListener('fire',()=>{if(!still&&gt>=GROWN)wave([2,4,5,6,7,8,9],1e9,.55)});
 for(const a of document.querySelectorAll('.themes a[data-s]')){a.onmouseenter=a.onfocus=()=>over=a.dataset.s;a.onmouseleave=a.onblur=()=>over=null}
 function size(){const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(un.V,w,h);gl.uniform1f(un.T,d)}
 const TA=[[0.663,0.396,0.294],[1.000,0.914,0.875]],TB=[[0.925,0.769,0.690],[0.851,0.604,0.498]];
@@ -528,6 +547,7 @@ function frame(t){const dt=Math.min(50,t-last)/16.7;last=t;requestAnimationFrame
   else if(moving){let far=0;for(let i=0;i<N;i++){const j=i*8,h=i*3,q=(.045+.075*R[i])*dt,dx=tg[h]-D[j],dy=tg[h+1]-D[j+1],dz=tg[h+2]-D[j+2],s=.055*dt;
      D[j]+=dx*q-dy*s;D[j+1]+=dy*q+dx*s;D[j+2]+=dz*q;D[j+3]+=(mt-D[j+3])*q;if(mt)for(let a=0;a<3;a++)D[j+5+a]+=(tg[N*3+h+a]-D[j+5+a])*q;const a=Math.abs(dx)+Math.abs(dy)+Math.abs(mt-D[j+3])*20;if(a>far)far=a}
     if(far<.25)moving=false}
+  if(gt<GROWN)gt=Math.min(GROWN,gt+dt*16.7/6000*GROWN*(cur==='face'?1:6));
   let up=moving;
   if(glow||waves.length){glow=0;const dc=Math.pow(.9,dt);for(let i=4;i<D.length;i+=8)if(D[i]){D[i]*=dc;if(D[i]<.02)D[i]=0;else glow=1}
     for(let w=waves.length;w--;){const q=waves[w],h=(t-q.t)*q.speed;while(q.i<q.e.length&&q.e[q.i][1]<h){for(const s of own[q.e[q.i][0]])D[s*8+4]=1;q.i++;glow=1}if(q.i>=q.e.length)waves.splice(w,1)}up=true}
@@ -537,12 +557,12 @@ function frame(t){const dt=Math.min(50,t-last)/16.7;last=t;requestAnimationFrame
   gl.uniform1f(un.tm,t/1000%6283);gl.uniform1f(un.am,still?0:1);
   yaw+=(ty-yaw)*.07*dt;pit+=(tp-pit)*.07*dt;const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pit),d=Math.sin(pit);
   /* yaw then pitch, column-major */gl.uniformMatrix3fv(un.M,false,[a,b*d,-b*c, 0,c,d, b,-a*d,a*c]);
-  const mix=A=>A[0].map((v,i)=>v+(A[1][i]-v)*tone);gl.uniform3fv(un.a,mix(TA));gl.uniform3fv(un.b,mix(TB));gl.uniform3f(un.s,0.91,0.72,0.62);
+  const mix=A=>A[0].map((v,i)=>v+(A[1][i]-v)*tone);gl.uniform3fv(un.a,mix(TA));gl.uniform3fv(un.b,mix(TB));gl.uniform3f(un.s,0.91,0.72,0.62);gl.uniform1f(un.gt,gt);gl.uniform3fv(un.gc,mix([[.106,.306,.322],[.663,.859,.875]]));gl.uniform3fv(un.gs,mix([[.663,.396,.294],[.95,.78,.69]]));
   gl.uniform2f(un.C,cx,cy);fit+=((slot===figs[0]&&cur!=='face'?.84:1)-fit)*(still?1:.08*dt);gl.uniform1f(un.K,k*fit);gl.uniform1f(un.al,alpha);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   for(const l of [0,1]){gl.uniform1f(un.layer,l);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,N)}}
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 document.fonts.load('600 80px "Reem Kufi"','?A').then(()=>{delete made.next;moving=true}).catch(()=>{});
-if(!still)setInterval(()=>{if(cur==='face'&&!moving&&!document.hidden&&waves.length<3)wave([[2,4,5,6,7,8,9][Math.random()*7|0]],1e9,.24)},1300);
+if(!still)setInterval(()=>{if(cur==='face'&&gt>=GROWN&&!moving&&!document.hidden&&waves.length<3)wave([[2,4,5,6,7,8,9][Math.random()*7|0]],1e9,.24)},1300);
 requestAnimationFrame(frame);
 }
 
@@ -577,18 +597,20 @@ const tr=[...document.querySelectorAll('[data-en]')];for(const e of tr)e.dataset
 
 
 /* ---------- the page adapts to its visitor ---------- */
-{const ORD={'':['these','recherche','projets','publications','parcours','competences','contact'],recruiter:['projets','experience','competences','parcours','recherche','these','publications','contact'],researcher:['these','publications','recherche','projets','competences','parcours','contact'],student:['recherche','parcours','these','projets','competences','publications','contact']};
+{const ORD={recruiter:['projets','experience','competences','parcours','recherche','these','publications','contact'],researcher:['these','publications','recherche','projets','experience','competences','parcours','contact'],student:['recherche','parcours','experience','projets','these','competences','publications','contact']};
 const main=document.querySelector('main'),nav=document.querySelector('nav'),bs=[...document.querySelectorAll('.seg [data-w]')];
-/* recruiters get work and studies as two lists, latest first; everyone else sees one line of growth */
+/* work and studies are two lists, latest first, shown the same way to every visitor: a choice only changes the order of the sections, the shortcuts and the résumé */
 const items=[...document.querySelectorAll('#parcours li')];items.forEach((e,i)=>e.dataset.n=i-1);const isW=e=>e.classList.contains('w'),one=document.querySelector('#parcours .path'),two=document.querySelector('#experience .path');
-const PDF={recruiter:'AI_Engineer',researcher:'Research',student:'Student'};const setW=w=>{who=w;for(const a of document.querySelectorAll('.dl'))a.href='https://github.com/ASSIAbouamir/protfolio/raw/main/cv/CV_Assia_Bouamir_'+(PDF[w]||'AI_Engineer')+'.pdf';const R=w==='recruiter';if(R){const d=[...items].reverse();two.append(...d.filter(isW));one.append(...d.filter(e=>!isW(e)))}else one.append(...items);
-  $('experience').hidden=!R;$('parcours').classList.toggle('gr',R);for(const e of document.querySelectorAll('.v-rec'))e.hidden=!R;for(const e of document.querySelectorAll('.v-all'))e.hidden=R;for(const id of ORD[w])main.append($(id));const cv=nav.querySelector('.cvb');for(const id of ORD[w]){const a=nav.querySelector(`a[href="#${id}"]`);if(a)nav.insertBefore(a,cv)}
-  for(const b of bs){const o=b.parentNode,on=b.dataset.w===w;b.setAttribute('aria-pressed',on);o.classList.toggle('on',on);o.classList.remove('go1');o.querySelector('small').hidden=on;o.querySelector('.go').hidden=!on}document.querySelector('.seg').classList.toggle('set',!!w);try{w?localStorage.setItem('visitor',w):localStorage.removeItem('visitor')}catch{}};
+const PDF={recruiter:'AI_Engineer',researcher:'Research',student:'Student'};{const d=[...items].reverse();two.append(...d.filter(isW));one.append(...d.filter(e=>!isW(e)))}
+let picked=false;const said={recruiter:['mes projets et mes stages','my projects and internships'],researcher:['ma thèse et mes communications','my thesis and talks'],student:['mes démonstrations et ma formation','my demos and education']};
+const hint=()=>$('wh').textContent=picked?L('La page commence par '+said[who][0]+'.','The page starts with '+said[who][1]+'.'):L('Cliquez pour adapter la page, ou descendez simplement.','Click to adapt the page, or just scroll down.');paint.push(hint);
+const setW=(w,chosen)=>{who=w;for(const a of document.querySelectorAll('.dl'))a.href='https://github.com/ASSIAbouamir/protfolio/raw/main/cv/CV_Assia_Bouamir_'+(PDF[w]||'AI_Engineer')+'.pdf';for(const id of ORD[w])main.append($(id));const cv=nav.querySelector('.cvb');for(const id of ORD[w]){const a=nav.querySelector(`a[href="#${id}"]`);if(a)nav.insertBefore(a,cv)}
+  for(const b of bs){const o=b.parentNode,on=b.dataset.w===w;b.setAttribute('aria-pressed',on);o.classList.toggle('on',on);o.classList.remove('go1');o.querySelector('small').hidden=on;o.querySelector('.go').hidden=!on}if(!chosen)return;document.querySelector('.seg').classList.add('set');try{localStorage.setItem('visitor',w)}catch{}};
 /* a choice answers on screen: the menu slides into its new order, the shortcuts change, the portrait fires */
 const quiet=matchMedia('(prefers-reduced-motion:reduce)').matches;
-for(const b of bs)b.onclick=()=>{const ns=[...nav.children],x=ns.map(e=>e.getBoundingClientRect());setW(who===b.dataset.w?'':b.dataset.w);if(quiet)return;
+for(const b of bs)b.onclick=()=>{const ns=[...nav.children],x=ns.map(e=>e.getBoundingClientRect());setW(b.dataset.w,true);picked=true;hint();if(quiet)return;
   ns.forEach((e,i)=>{const n=e.getBoundingClientRect();if(x[i].width&&n.width&&Math.abs(x[i].left-n.left)>1)e.animate([{transform:`translateX(${x[i].left-n.left}px)`},{transform:'none'}],{duration:620,easing:'cubic-bezier(.3,.7,.2,1)'})});
-  b.parentNode.classList.toggle('go1',!!who);dispatchEvent(new Event('fire'))};let v;try{v=localStorage.getItem('visitor')}catch{}if(PDF[v])setW(v)}
+  b.parentNode.classList.add('go1');dispatchEvent(new Event('fire'))};let v;try{v=localStorage.getItem('visitor')}catch{}/* recruiter until the visitor says otherwise */setW(PDF[v]?v:'recruiter',!!PDF[v]);hint()}
 /* ---------- phone menu ---------- */
 {const n=document.querySelector('nav'),b=$('mb'),t=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>t(!n.classList.contains('open'));n.addEventListener('click',e=>{if(e.target.closest('a'))t(false)});n.addEventListener('keydown',e=>{if(e.key==='Escape'){t(false);b.focus()}})}
 /* ---------- CV viewer ---------- */
