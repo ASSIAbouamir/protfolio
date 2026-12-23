@@ -59,6 +59,15 @@ h1{font-size:clamp(56px,min(6.9vw,19vh),96px);line-height:.92;letter-spacing:-.0
 @media(max-width:400px){.opt .go{white-space:normal}}
 @media(max-width:860px){nav{gap:0 22px;padding-block:8px}#mb{display:block;font-weight:700}#mb::before{content:"";display:inline-block;width:18px;height:12px;margin-right:9px;border-block:2px solid;background:linear-gradient(currentColor,currentColor) 0 50%/100% 2px no-repeat}nav a{order:3;width:calc(33.3% - 15px);display:none;border-top:1px solid #b9d0d2;min-height:48px}nav.open a:not([hidden]){display:flex}#lang{top:8px;padding:0 12px;font-size:0}#lang::after{content:attr(data-s);font-size:16px;font-weight:700}nav{padding-right:0}nav .cvb{order:1;margin-right:calc(100% - 200px)}}
 @media(max-width:620px){nav a{width:calc(50% - 11px)}header{--pw:42vw;column-gap:16px}.role{font-size:16px;line-height:1.4;margin-top:12px}.pick{padding-left:calc(var(--pw)*.22 + 56px)}.opt button[data-w]{font-size:24px}.opt.on button[data-w]{font-size:28px}}
+/* the choice reads as a choice: a question, three real buttons, and a line that says what the click changed */
+.ask1 h2{font-size:26px;line-height:1.1}.ask1 p{font-size:16px;line-height:1.35;margin-top:3px}
+.opt button[data-w]{border:2px solid var(--blue);border-radius:22px;background:#fff;color:var(--blue);padding:0 20px;min-height:42px;font:600 23px/38px "Reem Kufi",sans-serif;box-shadow:0 3px 0 var(--blue);transition:transform .12s,box-shadow .12s,background .15s,color .15s}
+.opt:has(button:hover) button[data-w]{color:var(--blue);background:#fff;transform:none}.opt button[data-w]:hover{background:var(--blue)!important;color:#fff!important}.opt button[data-w]:active{transform:translateY(3px)!important;box-shadow:none}
+.opt.on button[data-w],.opt.on:has(button:hover) button[data-w]{font-size:23px;background:var(--cop);border-color:var(--cop);color:#fff;box-shadow:none}.opt.on button[data-w]:hover{background:var(--cop)!important}
+.opt.on button[data-w]::after{content:"";display:inline-block;width:7px;height:13px;margin:0 2px 3px 12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(42deg)}
+.opt i{top:22px}.opt svg{top:-37px}.opt small,.opt .go{margin-top:7px}
+@media(max-width:960px){.pick .ask1{margin:0 0 6px}.opt i{top:22px}.opt::before{height:49px}.opt:first-child::before{height:103px}.opt.on:not(:first-child)::before{height:33px}}
+@media(max-width:620px){.ask1 h2{font-size:24px}.opt button[data-w],.opt.on button[data-w]{font-size:22px}}
 </style>
 <button id="lang" type="button" lang="en">English</button>
 <div id="hero"><header id="top">
@@ -66,7 +75,7 @@ h1{font-size:clamp(56px,min(6.9vw,19vh),96px);line-height:.92;letter-spacing:-.0
  <div class="id"><h1>Assia Bouamir</h1>
   <p class="role"><b data-en="PhD student in artificial intelligence">Doctorante en intelligence artificielle</b><span data-en="Cadi Ayyad University, Marrakech">Université Cadi Ayyad, Marrakech</span></p></div>
  <div class="face" id="face" data-shape="face" role="img" aria-label="Portrait d’Assia Bouamir dessiné par des neurones ramifiés" data-ena="Portrait of Assia Bouamir drawn by branching neurons"></div>
- <div class="pick"><p id="wq" data-en="You are">Vous êtes</p>
+ <div class="pick"><div class="ask1"><h2 id="wq" data-en="Who are you?">Qui êtes-vous ?</h2><p id="wh" aria-live="polite"></p></div>
   <div class="seg" role="group" aria-labelledby="wq">
    <div class="opt"><svg viewBox="0 0 160 140" preserveAspectRatio="none" aria-hidden="true"><path class="tr2" d="M0 118C46 96 82 66 160 70"/><path class="tw2" d="M78 80C82 62 74 48 66 38M112 71C122 82 132 84 140 96"/><path class="fi2" pathLength="100" d="M0 118C46 96 82 66 160 70"/></svg><i aria-hidden="true"></i><button type="button" data-w="recruiter" aria-pressed="false" data-en="Recruiter">Recruteur</button><small data-en="Results, internships, CV">Résultats, stages, CV</small><span class="go" hidden><a href="#p-rag" data-en="93.9% correct citations">93,9 % de citations exactes</a><br><a href="#experience" data-en="4 internships">4 stages</a>, <button class="lnk cvb" type="button" data-en="my CV">mon CV</button></span></div>
    <div class="opt"><svg viewBox="0 0 160 140" preserveAspectRatio="none" aria-hidden="true"><path class="tr2" d="M0 74C48 82 90 62 160 70"/><path class="tw2" d="M64 75C70 90 82 92 86 106M100 69C104 56 116 52 118 40"/><path class="fi2" pathLength="100" d="M0 74C48 82 90 62 160 70"/></svg><i aria-hidden="true"></i><button type="button" data-w="researcher" aria-pressed="false" data-en="Researcher">Chercheur</button><small data-en="Thesis, talks">Thèse, communications</small><span class="go" hidden><a href="#these" data-en="My thesis">Ma thèse</a>, <a href="#publications" data-en="my talks">mes communications</a><br><button class="lnk cvb" type="button" data-en="my CV">mon CV</button></span></div>
@@ -593,13 +602,15 @@ const main=document.querySelector('main'),nav=document.querySelector('nav'),bs=[
 /* work and studies are two lists, latest first, shown the same way to every visitor: a choice only changes the order of the sections, the shortcuts and the résumé */
 const items=[...document.querySelectorAll('#parcours li')];items.forEach((e,i)=>e.dataset.n=i-1);const isW=e=>e.classList.contains('w'),one=document.querySelector('#parcours .path'),two=document.querySelector('#experience .path');
 const PDF={recruiter:'AI_Engineer',researcher:'Research',student:'Student'};{const d=[...items].reverse();two.append(...d.filter(isW));one.append(...d.filter(e=>!isW(e)))}
+let picked=false;const said={recruiter:['mes projets et mes stages','my projects and internships'],researcher:['ma thèse et mes communications','my thesis and talks'],student:['mes démonstrations et ma formation','my demos and education']};
+const hint=()=>$('wh').textContent=picked?L('La page commence par '+said[who][0]+'.','The page starts with '+said[who][1]+'.'):L('Cliquez pour adapter la page, ou descendez simplement.','Click to adapt the page, or just scroll down.');paint.push(hint);
 const setW=(w,chosen)=>{who=w;for(const a of document.querySelectorAll('.dl'))a.href='https://github.com/ASSIAbouamir/protfolio/raw/main/cv/CV_Assia_Bouamir_'+(PDF[w]||'AI_Engineer')+'.pdf';for(const id of ORD[w])main.append($(id));const cv=nav.querySelector('.cvb');for(const id of ORD[w]){const a=nav.querySelector(`a[href="#${id}"]`);if(a)nav.insertBefore(a,cv)}
   for(const b of bs){const o=b.parentNode,on=b.dataset.w===w;b.setAttribute('aria-pressed',on);o.classList.toggle('on',on);o.classList.remove('go1');o.querySelector('small').hidden=on;o.querySelector('.go').hidden=!on}if(!chosen)return;document.querySelector('.seg').classList.add('set');try{localStorage.setItem('visitor',w)}catch{}};
 /* a choice answers on screen: the menu slides into its new order, the shortcuts change, the portrait fires */
 const quiet=matchMedia('(prefers-reduced-motion:reduce)').matches;
-for(const b of bs)b.onclick=()=>{const ns=[...nav.children],x=ns.map(e=>e.getBoundingClientRect());setW(b.dataset.w,true);if(quiet)return;
+for(const b of bs)b.onclick=()=>{const ns=[...nav.children],x=ns.map(e=>e.getBoundingClientRect());setW(b.dataset.w,true);picked=true;hint();if(quiet)return;
   ns.forEach((e,i)=>{const n=e.getBoundingClientRect();if(x[i].width&&n.width&&Math.abs(x[i].left-n.left)>1)e.animate([{transform:`translateX(${x[i].left-n.left}px)`},{transform:'none'}],{duration:620,easing:'cubic-bezier(.3,.7,.2,1)'})});
-  b.parentNode.classList.add('go1');dispatchEvent(new Event('fire'))};let v;try{v=localStorage.getItem('visitor')}catch{}/* recruiter until the visitor says otherwise */setW(PDF[v]?v:'recruiter',!!PDF[v])}
+  b.parentNode.classList.add('go1');dispatchEvent(new Event('fire'))};let v;try{v=localStorage.getItem('visitor')}catch{}/* recruiter until the visitor says otherwise */setW(PDF[v]?v:'recruiter',!!PDF[v]);hint()}
 /* ---------- phone menu ---------- */
 {const n=document.querySelector('nav'),b=$('mb'),t=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>t(!n.classList.contains('open'));n.addEventListener('click',e=>{if(e.target.closest('a'))t(false)});n.addEventListener('keydown',e=>{if(e.key==='Escape'){t(false);b.focus()}})}
 /* ---------- CV viewer ---------- */
